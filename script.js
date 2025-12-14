@@ -49,6 +49,20 @@ function createCard(book) {
   removeBtn.classList.add("card-btn");
   removeBtn.textContent = "Remove";
 
+  readBtn.addEventListener("click", () => {
+    if (book.readStatus == true) book.readStatus = false;
+    else if (book.readStatus == false) book.readStatus = true;
+    cardContainer.replaceChildren();
+    library.forEach((b) => cardContainer.appendChild(createCard(b)));
+  });
+
+  removeBtn.addEventListener("click", () => {
+    const index = library.findIndex((b) => b.id === book.id);
+    if (index > -1) library.splice(index, 1);
+    cardContainer.replaceChildren();
+    library.forEach((b) => cardContainer.appendChild(createCard(b)));
+  });
+
   buttonDiv.append(readBtn, removeBtn);
 
   return card;
