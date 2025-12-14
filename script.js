@@ -13,10 +13,6 @@ function addBook(author, title, pages, readStatus) {
   library.push(new Book(author, title, pages, readStatus));
 }
 
-addBook("James Clear", "Atomic Habits", 320, false);
-addBook("David J. Schwartz", "The Magic of Thinking Big", 228, false);
-addBook("Rhonda Byrne", "The Secret", 198, false);
-
 function createCard(book) {
   let card = document.createElement("div");
   card.classList.add("card");
@@ -57,6 +53,28 @@ function createCard(book) {
 
   return card;
 }
+
+addBook("James Clear", "Atomic Habits", 320, false);
+addBook("David J. Schwartz", "The Magic of Thinking Big", 228, false);
+addBook("Rhonda Byrne", "The Secret", 198, false);
+
+document.querySelector("#add-book").addEventListener("click", () => {
+  const author = document.querySelector("#author").value;
+  const title = document.querySelector("#title").value;
+  const pages = parseInt(document.querySelector("#pages").value, 10);
+
+  if (author !== "" && title !== "" && !isNaN(pages)) {
+    addBook(author, title, pages, false);
+    cardContainer.replaceChildren();
+    library.forEach((book) => {
+      cardContainer.appendChild(createCard(book));
+    });
+
+    document.querySelector("#author").value = "";
+    document.querySelector("#title").value = "";
+    document.querySelector("#pages").value = "";
+  }
+});
 
 library.forEach((book) => {
   cardContainer.appendChild(createCard(book));

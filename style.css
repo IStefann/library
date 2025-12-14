@@ -17,6 +17,7 @@ html {
   align-items: center;
   justify-content: space-evenly;
   flex-direction: column;
+  gap: 50px;
 }
 
 .container > div:first-child {
